@@ -1,0 +1,39 @@
+{
+  "product": "AI Agency Monthly Retainer Report Generator",
+  "version": "1.0.0",
+  "date": "2026-07-13",
+  "type": "CLI Tool",
+  "description": "Generates professional, client-facing monthly retainer reports across 8 service verticals (SEO, PPC, Social, Web Dev, Content, Consulting, Email, General). Supports customizable metrics, KPI dashboards, health scoring, and outputs in Markdown + HTML formats. Zero dependencies.",
+  "features": [
+    "8 service verticals with pre-built metric templates",
+    "12 industries for client context",
+    "5 report tones (Professional, Consultative, Enthusiastic, Data-Driven, Executive)",
+    "Interactive mode for custom reports",
+    "Batch mode for multi-client generation",
+    "Sample report generation for all verticals",
+    "Health score calculation (0-100)",
+    "Markdown and HTML output formats",
+    "Zero dependencies — pure Python 3"
+  ],
+  "pricing": {
+    "standalone": 14,
+    "bundle": 37,
+    "agency_license": 97
+  },
+  "files": {
+    "main": "2026-07-13_ai_monthly_report_generator.py",
+    "sample_dir": "sample_reports/"
+  },
+  "target_audience": [
+    "Digital agencies needing monthly client reporting",
+    "Freelancers who want professional client reports",
+    "Marketing agencies managing retainer clients",
+    "Consulting firms with monthly deliverable tracking"
+  ],
+  "use_cases": [
+    "Monthly client performance reporting",
+    "Agency value demonstration and retention",
+    "Client onboarding and expectation setting",
+    "Upsell and cross-sell opportunity identification"
+  ]
+}

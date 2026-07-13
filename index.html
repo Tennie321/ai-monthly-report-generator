@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agency Monthly Retainer Report Generator | Professional Client Reports</title>
+<meta name="description" content="Generate professional, client-facing monthly retainer reports across 8 service verticals. Health scores, KPI dashboards, and strategic recommendations — zero dependencies.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a1a; color: #e2e8f0; overflow-x: hidden; }
+  .bg-grad { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 25%, #0a1a2e 50%, #0a0a1a 75%, #1a0a2e 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; }
+  @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  .bg-orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+  .orb1 { width: 600px; height: 600px; top: -200px; right: -150px; background: #818cf8; animation: float 20s ease-in-out infinite; }
+  .orb2 { width: 500px; height: 500px; bottom: -150px; left: -100px; background: #c084fc; animation: float 25s ease-in-out infinite reverse; }
+  .orb3 { width: 400px; height: 400px; top: 40%; left: 50%; background: #6366f1; animation: float 18s ease-in-out infinite 5s; }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -30px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } }
+  .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+  nav .logo { font-weight: 800; font-size: 1.2rem; background: linear-gradient(135deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  nav .nav-links { display: flex; gap: 1.5rem; }
+  nav .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  nav .nav-links a:hover { color: #e2e8f0; }
+  .hero { text-align: center; padding: 5rem 0 3rem; }
+  .hero-badge { display: inline-block; background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.2); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.8rem; color: #a5b4fc; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(135deg, #e2e8f0, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: 1.15rem; color: #94a3b8; max-width: 650px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; border-radius: 12px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: all 0.3s; cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg, #818cf8, #6366f1); color: #fff; border: none; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.5); }
+  .btn-secondary { background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  section { padding: 4rem 0; }
+  .section-label { display: inline-block; font-size: 0.8rem; font-weight: 600; color: #818cf8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 1rem; }
+  .section-subtitle { color: #94a3b8; max-width: 600px; line-height: 1.6; margin-bottom: 2rem; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .feature-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.5rem; transition: all 0.3s; }
+  .feature-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(129, 140, 248, 0.2); transform: translateY(-3px); }
+  .feature-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .feature-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .feature-card p { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+  .verticals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .vertical-tag { background: rgba(129, 140, 248, 0.08); border: 1px solid rgba(129, 140, 248, 0.15); padding: 1rem 1.2rem; border-radius: 12px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s; }
+  .vertical-tag:hover { background: rgba(129, 140, 248, 0.12); }
+  .vertical-tag .v-icon { font-size: 1.4rem; }
+  .vertical-tag .v-name { font-weight: 600; font-size: 0.9rem; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .pricing-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2rem; text-align: center; transition: all 0.3s; position: relative; }
+  .pricing-card:hover { transform: translateY(-4px); border-color: rgba(129, 140, 248, 0.3); }
+  .pricing-card.featured { background: rgba(129, 140, 248, 0.08); border-color: rgba(129, 140, 248, 0.3); }
+  .pricing-card.featured::before { content: 'BEST VALUE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #818cf8, #c084fc); color: #fff; padding: 0.3rem 1.2rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; }
+  .pricing-card .price { font-size: 3rem; font-weight: 900; margin: 1rem 0; }
+  .pricing-card .price span { font-size: 1rem; font-weight: 500; color: #94a3b8; }
+  .pricing-card .desc { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .pricing-card ul { list-style: none; text-align: left; margin: 1.5rem 0; }
+  .pricing-card ul li { padding: 0.4rem 0; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1; }
+  .pricing-card ul li::before { content: '✓'; color: #818cf8; font-weight: 700; }
+  .faq-grid { display: grid; gap: 1rem; max-width: 750px; margin: 0 auto; }
+  .faq-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.2rem 1.5rem; }
+  .faq-item h4 { font-size: 1rem; margin-bottom: 0.5rem; color: #e2e8f0; }
+  .faq-item p { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+  .demo-section { text-align: center; background: rgba(129, 140, 248, 0.05); border: 1px solid rgba(129, 140, 248, 0.1); border-radius: 16px; padding: 2.5rem; }
+  .demo-section .demo-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .demo-section .demo-metrics .stat { padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 12px; }
+  .demo-section .demo-metrics .stat .num { font-size: 1.5rem; font-weight: 800; color: #818cf8; }
+  .demo-section .demo-metrics .stat .label { font-size: 0.8rem; color: #94a3b8; }
+  .cta-section { text-align: center; padding: 4rem 0; }
+  .cta-section h2 { font-size: 2rem; margin-bottom: 1rem; }
+  .cta-section p { color: #94a3b8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .email-form { display: flex; gap: 0.5rem; max-width: 450px; margin: 0 auto; }
+  .email-form input { flex: 1; padding: 0.9rem 1.2rem; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+  .email-form input:focus { border-color: #818cf8; }
+  .email-form input::placeholder { color: #64748b; }
+  .email-form button { padding: 0.9rem 1.5rem; border-radius: 12px; background: linear-gradient(135deg, #818cf8, #6366f1); color: #fff; border: none; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .email-form button:hover { transform: translateY(-2px); }
+  footer { text-align: center; padding: 2rem 0; color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); }
+  footer a { color: #818cf8; text-decoration: none; }
+  @media (max-width: 640px) { .hero h1 { font-size: 2rem; } .pricing-grid { grid-template-columns: 1fr; } .email-form { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="bg-grad"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<div class="container">
+  <nav>
+    <div class="logo">📊 ReportForge</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#verticals">Verticals</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">⚡ Zero Dependencies · 8 Service Verticals</div>
+    <h1>Never Write a Client Report From Scratch Again</h1>
+    <p>Generate professional, client-facing monthly retainer reports with health scores, KPI dashboards, deliverables tracking, and strategic recommendations. Works offline — no API keys needed.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-primary">Get ReportForge →</a>
+      <a href="#features" class="btn btn-secondary">See Features ↓</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything You Need for Client Reporting</h2>
+    <p class="section-subtitle">Built for agencies who need to demonstrate value every month without manual report-building overhead.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>8 Service Verticals</h3>
+        <p>SEO, PPC, Social Media, Web Dev, Content, Consulting, Email Marketing, and General — each with pre-built KPI templates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🩺</div>
+        <h3>Health Score Engine</h3>
+        <p>0–100 weighted health score based on actual metric performance. Color-coded from Red (at risk) to Green (excellent).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Markdown + HTML Output</h3>
+        <p>Generate both Markdown reports (for Notion, Slack, docs) and styled HTML (for email, client portals, presentations).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>5 Report Tones</h3>
+        <p>Professional, Consultative, Enthusiastic, Data-Driven, or Executive Briefing — match your client's preferred communication style.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Interactive + Batch Modes</h3>
+        <p>Use interactive mode for single reports or JSON batch mode to generate reports for your entire client roster at once.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔋</div>
+        <h3>Zero Dependencies</h3>
+        <p>Pure Python 3 — no pip install, no API keys, no internet required. Run it on any machine with Python 3.6+.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="verticals">
+    <div class="section-label">Service Verticals</div>
+    <h2 class="section-title">8 Agency Verticals, One Tool</h2>
+    <p class="section-subtitle">Each vertical comes with pre-built KPI templates, custom deliverables lists, and weighted health scoring.</p>
+    <div class="verticals-grid">
+      <div class="vertical-tag"><span class="v-icon">🔍</span><span class="v-name">SEO & Organic Growth</span></div>
+      <div class="vertical-tag"><span class="v-icon">📊</span><span class="v-name">Paid Advertising (PPC)</span></div>
+      <div class="vertical-tag"><span class="v-icon">📱</span><span class="v-name">Social Media Management</span></div>
+      <div class="vertical-tag"><span class="v-icon">💻</span><span class="v-name">Web Dev & Maintenance</span></div>
+      <div class="vertical-tag"><span class="v-icon">✍️</span><span class="v-name">Content Marketing</span></div>
+      <div class="vertical-tag"><span class="v-icon">💼</span><span class="v-name">Business Consulting</span></div>
+      <div class="vertical-tag"><span class="v-icon">✉️</span><span class="v-name">Email Marketing</span></div>
+      <div class="vertical-tag"><span class="v-icon">🏢</span><span class="v-name">General Agency Services</span></div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <div class="section-label">Sample Output</div>
+    <h2 class="section-title">See It In Action</h2>
+    <p>Run <code style="background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px;">python3 monthly_report_generator.py --samples</code> and get reports for all 8 verticals in seconds.</p>
+    <div class="demo-metrics">
+      <div class="stat"><div class="num">8</div><div class="label">Verticals Supported</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Report Tones</div></div>
+      <div class="stat"><div class="num">12</div><div class="label">Industries</div></div>
+      <div class="stat"><div class="num">0</div><div class="label">Dependencies</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">Output Formats</div></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-subtitle" style="margin-bottom:2rem;">Try free with <code>--samples</code> mode. Upgrade when you're ready to generate real client reports.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Standalone</h3>
+        <div class="price">$14 <span>one-time</span></div>
+        <div class="desc">Perfect for freelancers and solo consultants</div>
+        <ul>
+          <li>Full report generator</li>
+          <li>8 service verticals</li>
+          <li>Interactive + batch modes</li>
+          <li>Markdown + HTML output</li>
+          <li>Sample reports included</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" style="width:100%;justify-content:center;">Get Started →</a>
+      </div>
+      <div class="pricing-card featured">
+        <h3>AI Revenue Toolkit Bundle</h3>
+        <div class="price">$37 <span>one-time</span></div>
+        <div class="desc">Best value — get 12+ AI agency tools</div>
+        <ul>
+          <li>Everything in Standalone</li>
+          <li>All 12+ AI Revenue Toolkit products</li>
+          <li>Case study generator</li>
+          <li>Proposal generator</li>
+          <li>Win/loss analyzer</li>
+          <li>Content repurposing engine</li>
+          <li>And more…</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Get the Bundle →</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Agency License</h3>
+        <div class="price">$97 <span>one-time</span></div>
+        <div class="desc">For agencies managing 10+ clients</div>
+        <ul>
+          <li>Everything in Bundle</li>
+          <li>Unlimited client reports</li>
+          <li>White-label branding</li>
+          <li>Multi-user license</li>
+          <li>Priority updates</li>
+          <li>Custom vertical requests</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" style="width:100%;justify-content:center;">Go Agency →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>What makes this different from the QBR Generator?</h4>
+        <p>The Monthly Retainer Report Generator is designed for operational monthly reporting — KPI dashboards, deliverables tracking, health scores. The QBR Generator is for strategic quarterly business reviews. They complement each other.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do I need to install anything?</h4>
+        <p>Just Python 3.6+. Run the file directly — zero pip installs, no API keys, no internet connection required. It works completely offline.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I customize the metrics?</h4>
+        <p>Yes! In interactive mode you add any metrics you want. In batch mode, provide custom metrics via JSON. You can also modify the source — it's plain Python with no obfuscation.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I whitelabel the reports?</h4>
+        <p>The Agency License ($97) includes white-label branding. Set your agency name and generate reports that look like they came from your own tool.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What formats do the reports come in?</h4>
+        <p>Both Markdown (for Notion, Slack, Google Docs) and HTML (for email, client portals, direct viewing in browser).</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is there a refund policy?</h4>
+        <p>Yes — 30-day money-back guarantee. Run the <code>--samples</code> mode first to see if it fits your workflow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to Streamline Your Client Reporting?</h2>
+    <p>Join agencies using ReportForge to demonstrate value every month. Get the full AI Revenue Toolkit bundle with 12+ tools for $37.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Enter your email for early access + free samples">
+      <button type="submit">Notify Me →</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — Monthly Retainer Report Generator v1.0</p>
+    <p style="margin-top:0.3rem;">Built for agencies that never miss a reporting deadline  ·  <a href="#">GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
